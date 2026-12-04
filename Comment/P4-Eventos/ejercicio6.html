@@ -1,0 +1,44 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 4, ejercicio 6
+
+6º) Crear una página con varios botones para que cada vez que se pulse en uno de ellos salga
+el mensaje “Has pulsado sobre un botón”(no sabemos el número de botones que puede haber,
+no se puede hacer de forma estática poniendo cada uno los botones que quiera y su onclick,
+sino que hay que hacerlo para cualquier página).
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 6 - Botones</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function mostrarMensaje() {  // Define el mensaje común a todos los controles que se comportan como botones.
+            alert('Has pulsado sobre un botón');  // Muestra un aviso cada vez que se ejecuta el manejador.
+        }  // Termina la función mostrarMensaje.
+
+        window.onload = function() {  // Espera a que se cargue la página para poder localizar todos los botones.
+            var botones = document.getElementsByTagName('button');  // Recoge los elementos que usan literalmente la etiqueta button.
+            var campos = document.getElementsByTagName('input');  // Recoge los elementos input, algunos de los cuales también son botones.
+            var i;  // Declara el contador que se reutiliza en los dos bucles.
+
+            for (i = 0; i < botones.length; i++) {  // Recorre tantos elementos button como haya, usando la longitud de la colección.
+                botones[i].onclick = mostrarMensaje;  // Asigna el mismo manejador a todos los button que va encontrando.
+            }  // Termina el cuerpo del bucle.
+
+            for (i = 0; i < campos.length; i++) {  // Recorre todos los inputs para distinguir los que funcionan como botones.
+                if (campos[i].type == 'button' || campos[i].type == 'submit' || campos[i].type == 'reset') {  // Acepta tres tipos de input que actúan como botón. || significa que basta uno.
+                    campos[i].onclick = mostrarMensaje;  // Asigna el aviso solo a un input que haya pasado esa comprobación.
+                }  // Termina el bloque de esta condición.
+            }  // Termina el cuerpo del bucle.
+        };  // Cierra la función asignada al evento de carga.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <h1>Botones</h1><!-- Presenta el título visible encima de los tres botones. -->
+    <input type="button" value="Botón 1"><!-- Crea un input de tipo botón. Su rótulo lo da value. -->
+    <input type="button" value="Botón 2"><!-- Crea otro input de tipo botón que detectará el segundo bucle. -->
+    <button type="button">Botón 3</button><!-- Crea un elemento button que detectará el primer bucle. Su rótulo va dentro. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

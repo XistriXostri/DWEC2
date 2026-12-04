@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 5, ejercicio 2
+
+2.- Crea un cuadro de lista con los valores: verde,azul y rojo. Sobre un párrafo que
+tengas creado con el texto “Este párrafo cambiará de color con la opción
+seleccionada del cuadro de lista”, aplicar la opción seleccionada para cambiar el
+color de la letra.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Colores con una lista</title>
+
+    <script type="text/javascript">
+        function cambiarColor(color) {
+            document.getElementById('texto').style.color = color;
+        }
+    </script>
+</head>
+<body>
+    <label for="colores">Elige un color:</label>
+    <select id="colores" onchange="cambiarColor(this.value);">
+        <option value="green">verde</option>
+        <option value="blue">azul</option>
+        <option value="red">rojo</option>
+    </select>
+
+    <p id="texto" style="color: green;">Este párrafo cambiará de color con la opción seleccionada del cuadro de lista</p>
+</body>
+</html>

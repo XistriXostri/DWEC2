@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 3, ejercicio 1
+
+1.- Crear una página HTML con un párrafo inicial con el texto “Este es mi primer párrafo” y
+cuatro botones.
+- Añadir párrafo: Añadirá el párrafo con el texto “Párrafo añadido” detrás del último párrafo
+creado.
+- Insertar párrafo: Insertará el párrafo con el texto “Párrafo insertado” detrás del primer
+párrafo (“Este es mi primer párrafo”).
+- Reemplazar párrafo: Cambiará el texto del segundo párrafo (el siguiente a “Este es mi
+primer párrafo”) por “Párrafo reemplazado”.
+- Borrar párrafo: Eliminará el párrafo que haya detrás de “Este es mi primer párrafo”.
+- Clonar div: Duplicará (clonará) toda la estructura div que tengamos creada en el
+momento que pinchemos el botón.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Párrafos</title>
+
+    <script type="text/javascript">
+        function anadirParrafo() {
+            var parrafo = document.createElement('p');
+            var texto = document.createTextNode('Párrafo añadido');
+            parrafo.appendChild(texto);
+            document.getElementById('divisor').appendChild(parrafo);
+        }
+
+        function insertarParrafo() {
+            var divisor = document.getElementById('divisor');
+            var parrafos = divisor.getElementsByTagName('p');
+            var parrafo = document.createElement('p');
+            var texto = document.createTextNode('Párrafo insertado');
+            parrafo.appendChild(texto);
+
+            divisor.insertBefore(parrafo, parrafos[1] || null);
+        }
+
+        function reemplazarParrafo() {
+            var divisor = document.getElementById('divisor');
+            var parrafos = divisor.getElementsByTagName('p');
+
+            if (parrafos.length > 1) {
+                var parrafo = document.createElement('p');
+                var texto = document.createTextNode('Párrafo reemplazado');
+                parrafo.appendChild(texto);
+                divisor.replaceChild(parrafo, parrafos[1]);
+            }
+        }
+
+        function borrarParrafo() {
+            var divisor = document.getElementById('divisor');
+            var parrafos = divisor.getElementsByTagName('p');
+
+            if (parrafos.length > 1) {
+                divisor.removeChild(parrafos[1]);
+            }
+        }
+
+        function clonarDiv() {
+            var divisor = document.getElementById('divisor');
+            var copia = divisor.cloneNode(true);
+            copia.removeAttribute('id');
+            divisor.parentNode.insertBefore(copia, divisor.nextSibling);
+        }
+    </script>
+</head>
+<body>
+    <div id="divisor">
+        <p>Este es mi primer párrafo</p>
+    </div>
+
+    <input type="button" value="Añadir párrafo" onclick="anadirParrafo();"><br>
+    <input type="button" value="Insertar párrafo" onclick="insertarParrafo();"><br>
+    <input type="button" value="Reemplazar párrafo" onclick="reemplazarParrafo();"><br>
+    <input type="button" value="Borrar párrafo" onclick="borrarParrafo();"><br>
+    <input type="button" value="Clonar div" onclick="clonarDiv();">
+</body>
+</html>

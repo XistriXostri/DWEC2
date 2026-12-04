@@ -1,0 +1,115 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 5, ejercicio 1
+
+1- Construir un formulario con los campos que ves en la imagen. Tener en cuenta lo
+siguiente:
+- Al cargarse el formulario establecer el foco en el cuadro de texto nombre.
+- Incluir mi foto, permitirá cargar una imagen.
+- El campo aficiones será un cuadro de lista que nos permitirá elegir entre los
+siguientes valores: música, lectura y deporte. Al elegir una opción(evento
+onchange) nos mostrará un alert con los siguientes datos: longitud de la
+lista,número del índice seleccionado y el valor del índice. Ejemplo: Si
+seleccionamos lectura en la lista, nos debe aparecer:
+ La longitud de la lista es 3
+ El índice seleccionado es el 1
+ El valor del índice seleccionado es lectura
+- El campo observaciones(textarea) debe estar limitado a un tamaño de 150
+caracteres.
+- Los botones “Guardar Cambios” y “Borrar datos introducidos” permitirán
+enviar el formulario y borrar todos los datos(resetear el formulario).
+- Al enviar el formulario, debemos validar los siguientes campos:
+ El campo Dni debe ser un campo obligatorio.
+ El campo Teléfono debe estar formado por nueve dígitos consecutivos
+y sin espacios ni guiones entre las cifras.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 1 - Formulario</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        window.onload = function() {  // Espera a que se cargue la página antes de acceder al formulario.
+            document.getElementById('nombre').focus();  // focus coloca el cursor en el campo nombre para poder escribir al abrir la página.
+        };  // Cierra la función asignada al evento de carga.
+
+        function mostrarAficion(lista) {  // Define el manejador que recibe la lista de aficiones cuyo valor cambió.
+            var indice = lista.selectedIndex;  // selectedIndex da el índice de la opción elegida, empezando en 0.
+            alert('La longitud de la lista es ' + lista.options.length +  // options.length cuenta las opciones y abre el aviso con ese dato.
+                '\nEl índice seleccionado es el ' + indice +  // Añade una segunda línea del aviso con el índice seleccionado.
+                '\nEl valor del índice seleccionado es ' + lista.options[indice].value);  // Lee el value de la opción situada en ese índice y lo añade al aviso.
+        }  // Termina la función mostrarAficion.
+
+        function limitarObservaciones(campo) {  // Define la función que recibe el textarea y limita lo que contiene.
+            if (campo.value.length > 150) {  // Comprueba si el texto del campo supera los 150 caracteres.
+                campo.value = campo.value.substring(0, 150);  // substring(0, 150) conserva los primeros 150 caracteres y los guarda en el campo.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función limitarObservaciones.
+
+        function validarFormulario() {  // Define la validación que se ejecuta cuando se intenta enviar el formulario.
+            var dni = document.getElementById('dni');  // Busca el campo de DNI por su id para leerlo y enfocarlo si falla.
+            var telefono = document.getElementById('telefono');  // Busca el campo de teléfono por su id para validar su valor.
+
+            if (/^\s*$/.test(dni.value)) {  // ^ y $ encierran todo el valor. \s* admite cero o más espacios y otros blancos.
+                alert('El campo DNI es obligatorio.');  // Muestra el error de DNI vacío o compuesto solo por espacios en blanco.
+                dni.focus();  // Devuelve el foco al DNI para que el usuario pueda corregirlo.
+                return false;  // Devuelve false a onsubmit y cancela el envío del formulario.
+            }  // Termina el bloque de esta condición.
+
+            if (!/^\d{9}$/.test(telefono.value)) {  // ^\d{9}$ exige exactamente nueve dígitos. ! hace entrar si el teléfono no coincide.
+                alert('El teléfono debe tener nueve dígitos, sin espacios ni guiones.');  // Muestra el error de formato del teléfono, con el requisito completo.
+                telefono.focus();  // Vuelve a poner el cursor en el teléfono para corregirlo.
+                return false;  // Cancela el envío cuando el teléfono no cumple el formato.
+            }  // Termina el bloque de esta condición.
+
+            return true;  // Devuelve true y permite el envío cuando las dos validaciones se superan.
+        }  // Termina la función validarFormulario.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <h1>FORMULARIO</h1><!-- Muestra el título visible del formulario. -->
+
+    <form action="ejercicio1.html" method="get" onsubmit="return validarFormulario();"><!-- action vuelve a este HTML y GET pone campos en la URL. onsubmit llama a la validación. -->
+        <label for="nombre">Nombre:</label><!-- La etiqueta apunta al campo nombre a través de for. -->
+        <input type="text" id="nombre" name="nombre"><br><!-- id permite seleccionar el campo. name identifica el dato al enviarlo. -->
+
+        <label for="apellidos">Apellidos:</label><!-- Vincula el rótulo Apellidos al input con el id apellidos. -->
+        <input type="text" id="apellidos" name="apellidos"><br><!-- Crea el campo de texto de apellidos y pasa a la línea siguiente con br. -->
+
+        <label for="telefono">Teléfono:</label><!-- Vincula el rótulo Teléfono al campo que validará JavaScript. -->
+        <input type="text" id="telefono" name="telefono"><br><!-- Crea el campo de teléfono como texto para comprobar su formato con la expresión regular. -->
+
+        <label for="dni">DNI:</label><!-- Vincula el rótulo DNI al input cuyo id es dni. -->
+        <input type="text" id="dni" name="dni"><br><!-- Crea el campo de texto del DNI que se validará al enviar. -->
+
+        <label for="edad">Edad:</label><!-- Vincula el rótulo Edad al control con el id edad. -->
+        <input type="text" id="edad" name="edad"><br><!-- Crea un campo de texto para la edad. -->
+
+        Sexo:<br><!-- Muestra el rótulo del grupo de opciones y añade un salto de línea. -->
+        <input type="radio" id="hombre" name="sexo" value="hombre" checked><!-- Crea la primera opción del grupo sexo. checked la deja marcada por defecto. -->
+        <label for="hombre">Hombre</label><br><!-- Vincula el texto Hombre a su radio para poder seleccionarlo pulsando la etiqueta. -->
+        <input type="radio" id="mujer" name="sexo" value="mujer"><!-- Comparte name con Hombre, así el navegador solo deja elegir una opción del grupo. -->
+        <label for="mujer">Mujer</label><br><!-- Vincula el texto Mujer con su radio. -->
+
+        <label for="foto">Incluir mi foto:</label><!-- Vincula el rótulo al selector de archivos de foto. -->
+        <input type="file" id="foto" name="foto" accept="image/*"><br><!-- Abre el selector de archivos. accept sugiere que se elija una imagen. -->
+
+        <input type="checkbox" id="publicidad" name="publicidad" value="si" checked><!-- Crea una casilla marcada por defecto. Si se envía marcada, su valor es si. -->
+        <label for="publicidad">Enviar publicidad</label><br><!-- Vincula el texto Enviar publicidad con su casilla. -->
+
+        <label for="aficiones">Elige tu afición favorita:</label><!-- Vincula el rótulo con la lista de aficiones mediante su id. -->
+        <select id="aficiones" name="aficiones" onchange="mostrarAficion(this);"><!-- Al cambiar la opción, onchange pasa la propia lista como this al manejador. -->
+            <option value="musica">música</option><!-- Crea la opción visible música con el valor interno musica. -->
+            <option value="lectura">lectura</option><!-- Crea la opción lectura, cuyo índice en la lista es 1. -->
+            <option value="deporte">deporte</option><!-- Crea la opción deporte, cuyo índice en la lista es 2. -->
+        </select><br><br><!-- Cierra la lista y añade dos saltos antes de las observaciones. -->
+
+        <label for="observaciones">Observaciones:</label><br><!-- Presenta la etiqueta asociada al textarea y añade un salto de línea. -->
+        <textarea id="observaciones" name="observaciones" rows="4" cols="30" maxlength="150" oninput="limitarObservaciones(this);"></textarea><br><!-- Crea el área de texto. maxlength y el manejador oninput limitan el texto a 150. -->
+
+        <input type="submit" value="Guardar Cambios"><!-- type submit intenta enviar el formulario y dispara onsubmit. -->
+        <input type="reset" value="Borrar datos introducidos"><!-- type reset devuelve los campos a sus valores iniciales, incluidas las opciones marcadas. -->
+    </form><!-- Cierra el formulario. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

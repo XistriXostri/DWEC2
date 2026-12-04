@@ -1,0 +1,50 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 3, ejercicio 4
+
+4.- Crea una página HTML que contenga varias imágenes y enlaces. La página tendrá un botón
+con el texto “Número de Imágenes” y otro con el texto “Número de enlaces”. Al pinchar sobre
+el primer botón debe salir un mensaje con alert que nos diga el número total de imágenes que
+tiene la página y al pinchar sobre el segundo botón debe salir un mensaje con alert que nos
+diga el número total de enlaces.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 4 - Imágenes y enlaces</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function contarImagenes() {  // Define la función que calcula cuántas etiquetas img tiene la página.
+            var imagenes = document.getElementsByTagName('img');  // Obtiene la colección de elementos img del documento.
+            alert('La página tiene ' + imagenes.length + ' imágenes.');  // La propiedad length indica cuántos elementos img hay. Muestra ese total.
+        }  // Termina la función contarImagenes.
+
+        function contarEnlaces() {  // Define la función que calcula cuántos enlaces tiene la página.
+            var enlaces = document.getElementsByTagName('a');  // Obtiene la colección de elementos a del documento, que son los enlaces.
+            alert('La página tiene ' + enlaces.length + ' enlaces.');  // Muestra en un aviso el número de enlaces de la colección.
+        }  // Termina la función contarEnlaces.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <h1>Imágenes y enlaces</h1><!-- Muestra el título principal del ejercicio. -->
+
+    <p><!-- Abre un párrafo que agrupa las tres imágenes. -->
+        <img src="imagenes/montanas.svg" alt="Paisaje de montañas" width="200" height="140"><!-- Carga la imagen de montañas. alt aporta un texto alternativo y width y height fijan el tamaño. -->
+        <img src="imagenes/bosque.svg" alt="Paisaje de un bosque" width="200" height="140"><!-- Carga la imagen local del bosque de 200 por 140 píxeles. -->
+        <img src="imagenes/playa.svg" alt="Paisaje de una playa" width="200" height="140"><!-- Carga la tercera imagen. Su ruta se resuelve desde la carpeta del HTML. -->
+    </p><!-- Cierra el bloque que contiene las tres imágenes. -->
+
+    <ul><!-- Abre una lista desordenada para agrupar los enlaces. -->
+        <li><a href="ejercicio1.html">Ejercicio 1: Párrafos</a></li><!-- Añade un enlace al ejercicio 1. href indica el archivo de destino. -->
+        <li><a href="ejercicio2.html">Ejercicio 2: Animales</a></li><!-- Añade un enlace al ejercicio 2 con una ruta relativa. -->
+        <li><a href="ejercicio3.html">Ejercicio 3: Colores</a></li><!-- Añade un enlace al ejercicio 3. También entra en el recuento de enlaces. -->
+    </ul><!-- Cierra la lista de enlaces. -->
+
+    <input type="button" value="Número de Imágenes" onclick="contarImagenes();"><br><!-- Al pulsar este botón, muestra cuántas imágenes hay. -->
+    <input type="button" value="Número de enlaces" onclick="contarEnlaces();"><!-- Al pulsar este botón, muestra cuántos enlaces hay. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

@@ -1,0 +1,39 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 2, ejercicio 1
+
+1. Introducir el precio de un artículo. Calcular el iva y el precio total(con el iva incluido) que
+debe salir redondeado a dos decimales. Debéis utilizar una función.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 1</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        function calcularPrecio(precio) {  // Define una función que recibe el precio como parámetro.
+            var iva = precio * 0.21;  // Calcula el IVA del precio recibido aplicando el 21 %.
+            var precioTotal = precio + iva;  // Calcula el total sumando el IVA al precio original.
+
+            alert("IVA: " + iva.toFixed(2) + " €" +  // Empieza el aviso con el IVA. toFixed(2) prepara un texto con dos decimales.
+                  "\nPrecio total: " + precioTotal.toFixed(2) + " €");  // Añade un salto de línea y el precio total con dos decimales.
+        }  // Termina la función calcularPrecio.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+
+<!-- Inicia un bloque de código JavaScript. -->
+<script type="text/javascript">
+
+    var precio = parseFloat(prompt("Introduce el precio del artículo:", ""));  // Pide el precio al usuario y convierte el texto en un número decimal.
+
+    calcularPrecio(precio);  // Llama a la función pasando el precio que acaba de introducir el usuario.
+
+</script><!-- Termina el bloque de JavaScript. -->
+
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

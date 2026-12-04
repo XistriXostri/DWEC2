@@ -1,0 +1,33 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 2, ejercicio 3
+
+3. Crea una página con tres botones con el texto Azul,Verde y Rojo. Al pinchar sobre cada
+botón debe cambiar el fondo de la página al color indicado. Utilizaremos el evento
+onclick , en temas posteriores veremos otros eventos.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 3</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        function cambiarColor(color) {  // Define la función que comparten los tres botones. color llega como argumento.
+            document.body.style.backgroundColor = color;  // Cambia el fondo del body mediante su propiedad CSS backgroundColor en JavaScript.
+        }  // Termina la función cambiarColor.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+
+    <input type="button" value="Azul" onclick="cambiarColor('blue');"><!-- value es el texto del botón. onclick llama a la función con el color azul. -->
+
+    <input type="button" value="Verde" onclick="cambiarColor('green');"><!-- Este botón llama a la misma función con el valor CSS green. -->
+
+    <input type="button" value="Rojo" onclick="cambiarColor('red');"><!-- Este botón llama a la misma función con el valor CSS red. -->
+
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

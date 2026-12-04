@@ -1,0 +1,28 @@
+PRÁCTICA 3 - JAVASCRIPT Y DOM
+
+Abre los archivos HTML directamente en el navegador. No necesitan servidor,
+instalación de dependencias ni conexión a Internet.
+
+ejercicio1.html: añadir, insertar, reemplazar, borrar y clonar párrafos.
+ejercicio2.html: modificar y clonar la lista de animales y crear sublistas
+                mediante funciones DOM o mediante innerHTML.
+ejercicio3.html: cambiar el fondo del div a azul, verde y blanco.
+ejercicio4.html: contar las imágenes y los enlaces con mensajes alert.
+                Conserva la carpeta imagenes junto al archivo HTML.
+
+Se utilizan createElement, createTextNode, appendChild, insertBefore,
+replaceChild, removeChild, cloneNode, getElementById y getElementsByTagName.
+innerHTML se utiliza únicamente en el botón que lo pide en el ejercicio 2.
+
+ACLARACIONES DEL ENUNCIADO
+- El ejercicio 1 dice cuatro botones, pero enumera cinco y muestra cinco
+  en su captura. Se han incluido los cinco.
+- En el ejercicio 3 se cambia el fondo del div, como indican la descripción
+  y la captura del documento.
+- Borrar o reemplazar cuando solo queda el primer elemento no hace nada.
+- Las copias conservan el contenido del momento en que se pulsa Clonar.
+  Los botones siguen modificando la estructura original.
+- Cada pulsación de un botón de sublista añade una sublista con Salvaje.
+
+Para entregar, comprime esta carpeta con el nombre indicado en el documento:
+Apellido1_nombre_bloq1prac3.zip, sustituyendo los datos por los tuyos.

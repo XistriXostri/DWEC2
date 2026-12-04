@@ -1,0 +1,29 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 4, ejercicio 1
+
+1º) Pon en un div el siguiente texto: “Al pasar por encima de este texto cambiará de tamaño”.
+Este texto inicialmente tendrá un tamaño de 12pt, cuando pasemos por encima de él,
+aumentará a 16 pt y cuando salgamos volverá al tamaño original. Haz el ejercicio utilizando
+funciones externas y “this”.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 1 - Funciones externas y this</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function aumentarTexto(elemento) {  // Define la función externa que recibe el elemento cuyo texto crecerá.
+            elemento.style.fontSize = '16pt';  // Cambia font-size del elemento recibido a 16 puntos mediante style.fontSize.
+        }  // Termina la función aumentarTexto.
+
+        function restaurarTexto(elemento) {  // Define la función externa que restaura el tamaño del elemento recibido.
+            elemento.style.fontSize = '12pt';  // Devuelve el tamaño de letra a los 12 puntos originales.
+        }  // Termina la función restaurarTexto.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <div style="font-size: 12pt;" onmouseover="aumentarTexto(this);" onmouseout="restaurarTexto(this);">Al pasar por encima de este texto cambiará de tamaño</div><!-- Empieza en 12 pt. onmouseover y onmouseout pasan este div como this a las funciones externas. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

@@ -1,0 +1,108 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 3, ejercicio 2
+
+2.- Crear una página HTML con una lista desordenada inicial con tres animales (ver captura de
+pantalla). Los botones funcionarán igual que en el ejercicio anterior pero con los elementos de
+la lista(el nombre del animal a añadir o reemplazar es libre). El botón “Crear Sublista dentro de
+león con funciones DOM” creará una nueva lista desordenada dentro del primer elemento (ver
+captura de pantalla). El botón “Crear Sublista dentro de león con InnerHTML” hará lo mismo
+que el anterior pero utilizando esta propiedad.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 2 - Animales</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function anadirElemento() {  // Define la acción que añade un animal al final de la lista.
+            var elemento = document.createElement('li');  // Crea un elemento li, que representa un elemento de lista.
+            var texto = document.createTextNode('tigre');  // Crea el nodo de texto con el nombre tigre.
+            elemento.appendChild(texto);  // Introduce el texto tigre dentro del li.
+            document.getElementById('listaelemen').appendChild(elemento);  // Busca la lista original y agrega el li como último hijo.
+        }  // Termina la función anadirElemento.
+
+        function insertarElemento() {  // Define la acción que inserta un animal después del primero.
+            var lista = document.getElementById('listaelemen');  // Selecciona la lista usando su id.
+            var elemento = document.createElement('li');  // Crea el li que se va a insertar en la lista.
+            var texto = document.createTextNode('elefante');  // Crea el nodo de texto con el nombre elefante.
+            elemento.appendChild(texto);  // Introduce el nombre dentro del nuevo li.
+
+            lista.insertBefore(elemento, lista.children[1] || null);  // children[1] es el segundo elemento directo. Con null se añade al final si falta.
+        }  // Termina la función insertarElemento.
+
+        function reemplazarElemento() {  // Define la acción que reemplaza el segundo animal.
+            var lista = document.getElementById('listaelemen');  // Selecciona la lista original por su id.
+
+            if (lista.children.length > 1) {  // children cuenta hijos que son elementos. Comprueba que hay un segundo li.
+                var elemento = document.createElement('li');  // Crea un nuevo li para el reemplazo.
+                var texto = document.createTextNode('cebra');  // Prepara el nombre cebra como nodo de texto.
+                elemento.appendChild(texto);  // Introduce el texto dentro del nuevo li.
+                lista.replaceChild(elemento, lista.children[1]);  // Sustituye el segundo li por el nuevo. El primer argumento es el reemplazo.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función reemplazarElemento.
+
+        function borrarElemento() {  // Define la acción que borra el segundo animal.
+            var lista = document.getElementById('listaelemen');  // Selecciona la lista cuyo segundo elemento se quiere borrar.
+
+            if (lista.children.length > 1) {  // Comprueba que la lista tiene al menos dos elementos directos.
+                lista.removeChild(lista.children[1]);  // Elimina el li que ocupa la posición 1, que es la segunda.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función borrarElemento.
+
+        function clonarLista() {  // Define la acción que clona la lista completa.
+            var lista = document.getElementById('listaelemen');  // Obtiene la lista original.
+            var copia = lista.cloneNode(true);  // Copia la lista y sus descendientes, incluidas las sublistas si las hay.
+            copia.removeAttribute('id');  // Elimina el id del clon para que listaelemen siga identificando solo al original.
+            lista.parentNode.insertBefore(copia, lista.nextSibling);  // Inserta el clon justo detrás de la lista original usando su siguiente nodo hermano.
+        }  // Termina la función clonarLista.
+
+        function crearSublistaDOM() {  // Define la acción de crear una sublista construyendo nodos.
+            var lista = document.getElementById('listaelemen');  // Localiza la lista principal por su id.
+            var leon = lista.children[0];  // Selecciona el primer hijo directo de la lista, que es el li del león.
+            var sublista = document.createElement('ul');  // Crea un ul que quedará dentro del li del león.
+            var elemento = document.createElement('li');  // Crea el primer li de la sublista.
+            var texto = document.createTextNode('Salvaje');  // Prepara el nodo de texto con la palabra Salvaje.
+
+            elemento.appendChild(texto);  // Mete el texto Salvaje dentro del nuevo li.
+            sublista.appendChild(elemento);  // Mete el li dentro del ul de la sublista.
+            leon.appendChild(sublista);  // Añade el ul completo dentro del li del león.
+        }  // Termina la función crearSublistaDOM.
+
+        function crearSublistaInnerHTML() {  // Define la alternativa que construye la sublista a partir de texto HTML.
+            var lista = document.getElementById('listaelemen');  // Busca la lista principal por su id.
+            var leon = lista.children[0];  // Selecciona el primer elemento directo, que corresponde al león.
+
+            leon.innerHTML += '<ul><li>Salvaje</li></ul>';  // Concatena el HTML de la sublista y el navegador vuelve a interpretar el contenido.
+        }  // Termina la función crearSublistaInnerHTML.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <h1>ANIMALES</h1><!-- Muestra el encabezado principal de la página. -->
+
+    <!--
+      Abre la lista desordenada original y le da un id para localizarla.
+      Crea el primer li. Aquí se insertan las sublistas.
+      Crea el segundo li, que sirve para probar el reemplazo o borrado.
+      Crea el tercer li de la lista inicial.
+      Cierra la lista. Los botones que siguen quedan fuera de ella.
+    -->
+    <ul id="listaelemen">
+        <li>león</li>
+        <li>pantera</li>
+        <li>jirafa</li>
+    </ul>
+
+    <input type="button" value="Añadir nuevo elemento" onclick="anadirElemento();"><br><!-- Añade un animal al final al pulsar el botón. -->
+    <input type="button" value="Insertar nuevo elemento" onclick="insertarElemento();"><br><!-- Inserta un animal después del primero al pulsar el botón. -->
+    <input type="button" value="Reemplazar elemento" onclick="reemplazarElemento();"><br><!-- Reemplaza el segundo elemento al pulsar el botón. -->
+    <input type="button" value="Borrar elemento" onclick="borrarElemento();"><br><!-- Borra el segundo elemento al pulsar el botón. -->
+    <input type="button" value="Clonar la lista completa" onclick="clonarLista();"><br><!-- Duplica la lista completa cuando se pulsa. -->
+    <input type="button" value="Crear Sublista dentro de león con funciones DOM" onclick="crearSublistaDOM();"><br><!-- Crea la sublista llamando a la función que construye los nodos uno por uno. -->
+    <input type="button" value="Crear Sublista dentro de león con InnerHTML" onclick="crearSublistaInnerHTML();"><!-- Crea la sublista llamando a la función que usa innerHTML. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

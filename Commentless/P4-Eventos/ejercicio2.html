@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 4, ejercicio 2
+
+2º) Haz el ejercicio anterior pero utilizando la estructura semántica para construir y llamar al
+evento.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Manejadores semánticos</title>
+
+    <script type="text/javascript">
+        function aumentarTexto() {
+            this.style.fontSize = '16pt';
+        }
+
+        function restaurarTexto() {
+            this.style.fontSize = '12pt';
+        }
+
+        window.onload = function() {
+            var texto = document.getElementById('texto');
+            texto.onmouseover = aumentarTexto;
+            texto.onmouseout = restaurarTexto;
+        };
+    </script>
+</head>
+<body>
+    <div id="texto" style="font-size: 12pt;">Al pasar por encima de este texto cambiará de tamaño</div>
+</body>
+</html>

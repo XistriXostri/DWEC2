@@ -1,0 +1,45 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 5, ejercicio 4
+
+4.-Pon dos checkbox (uno para negrita y otro para cursiva) y un párrafo. Al pinchar
+sobre cada uno de ellos se aplicará el estilo correspondiente sobre el párrafo.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 4 - Negrita y cursiva</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function cambiarNegrita(casilla) {  // Define el manejador de negrita. Recibe la casilla pulsada.
+            var texto = document.getElementById('texto');  // Busca el párrafo al que se aplicará el cambio.
+
+            if (casilla.checked) {  // checked es un booleano que indica si la casilla está marcada.
+                texto.style.fontWeight = 'bold';  // Si está marcada, fontWeight aplica la negrita.
+            } else {  // Ejecuta esta rama si el usuario desmarcó la casilla.
+                texto.style.fontWeight = 'normal';  // Devuelve el grosor de la letra a su valor normal.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función cambiarNegrita.
+
+        function cambiarCursiva(casilla) {  // Define el manejador que activa o desactiva la cursiva.
+            var texto = document.getElementById('texto');  // Busca el mismo párrafo para cambiar solo su estilo de letra.
+
+            if (casilla.checked) {  // Comprueba si está marcada la casilla de cursiva.
+                texto.style.fontStyle = 'italic';  // Aplica italic a fontStyle y conserva el grosor de letra que ya tenga.
+            } else {  // Ejecuta esta rama si la casilla de cursiva está desmarcada.
+                texto.style.fontStyle = 'normal';  // Devuelve el estilo de la letra a normal.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función cambiarCursiva.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <input type="checkbox" id="negrita" onclick="cambiarNegrita(this);"><!-- Crea la casilla de negrita. this pasa la propia casilla al manejador. -->
+    <label for="negrita">Negrita</label><!-- Vincula la etiqueta Negrita con la casilla del mismo id. -->
+
+    <input type="checkbox" id="cursiva" onclick="cambiarCursiva(this);"><!-- Crea la casilla independiente de cursiva y pasa this al manejador. -->
+    <label for="cursiva">Cursiva</label><!-- Vincula la etiqueta Cursiva con su casilla. -->
+
+    <p id="texto">Este párrafo cambiará de estilo según las casillas seleccionadas.</p><!-- Identifica el párrafo que modificarán ambos manejadores con getElementById. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

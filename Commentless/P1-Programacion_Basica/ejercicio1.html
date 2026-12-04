@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 1, ejercicio 1
+
+1. Introducir 5 números. Calcular la suma de todos ellos. Decir cuántos de ellos
+son mayores de 100.
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+
+    <script type="text/javascript">
+
+        var suma = 0;
+        var countMayores100 = 0;
+
+        for (var i = 1; i <= 5; i++) {
+        var numero = parseFloat(prompt("Introduce el número " + i + ":"));
+
+        suma = suma + numero;
+
+        if (numero > 100) {
+            countMayores100++;
+        }
+    }
+
+    alert("La suma de todos los números es: " + suma +
+          "\nNúmeros mayores de 100: " + countMayores100);
+
+    </script>
+</head>
+
+<body>
+</body>
+</html>

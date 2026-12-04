@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 5, ejercicio 1
+
+1- Construir un formulario con los campos que ves en la imagen. Tener en cuenta lo
+siguiente:
+- Al cargarse el formulario establecer el foco en el cuadro de texto nombre.
+- Incluir mi foto, permitirá cargar una imagen.
+- El campo aficiones será un cuadro de lista que nos permitirá elegir entre los
+siguientes valores: música, lectura y deporte. Al elegir una opción(evento
+onchange) nos mostrará un alert con los siguientes datos: longitud de la
+lista,número del índice seleccionado y el valor del índice. Ejemplo: Si
+seleccionamos lectura en la lista, nos debe aparecer:
+ La longitud de la lista es 3
+ El índice seleccionado es el 1
+ El valor del índice seleccionado es lectura
+- El campo observaciones(textarea) debe estar limitado a un tamaño de 150
+caracteres.
+- Los botones “Guardar Cambios” y “Borrar datos introducidos” permitirán
+enviar el formulario y borrar todos los datos(resetear el formulario).
+- Al enviar el formulario, debemos validar los siguientes campos:
+ El campo Dni debe ser un campo obligatorio.
+ El campo Teléfono debe estar formado por nueve dígitos consecutivos
+y sin espacios ni guiones entre las cifras.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Formulario</title>
+
+    <script type="text/javascript">
+        window.onload = function() {
+            document.getElementById('nombre').focus();
+        };
+
+        function mostrarAficion(lista) {
+            var indice = lista.selectedIndex;
+            alert('La longitud de la lista es ' + lista.options.length +
+                '\nEl índice seleccionado es el ' + indice +
+                '\nEl valor del índice seleccionado es ' + lista.options[indice].value);
+        }
+
+        function limitarObservaciones(campo) {
+            if (campo.value.length > 150) {
+                campo.value = campo.value.substring(0, 150);
+            }
+        }
+
+        function validarFormulario() {
+            var dni = document.getElementById('dni');
+            var telefono = document.getElementById('telefono');
+
+            if (/^\s*$/.test(dni.value)) {
+                alert('El campo DNI es obligatorio.');
+                dni.focus();
+                return false;
+            }
+
+            if (!/^\d{9}$/.test(telefono.value)) {
+                alert('El teléfono debe tener nueve dígitos, sin espacios ni guiones.');
+                telefono.focus();
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h1>FORMULARIO</h1>
+
+    <form action="ejercicio1.html" method="get" onsubmit="return validarFormulario();">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre"><br>
+
+        <label for="apellidos">Apellidos:</label>
+        <input type="text" id="apellidos" name="apellidos"><br>
+
+        <label for="telefono">Teléfono:</label>
+        <input type="text" id="telefono" name="telefono"><br>
+
+        <label for="dni">DNI:</label>
+        <input type="text" id="dni" name="dni"><br>
+
+        <label for="edad">Edad:</label>
+        <input type="text" id="edad" name="edad"><br>
+
+        Sexo:<br>
+        <input type="radio" id="hombre" name="sexo" value="hombre" checked>
+        <label for="hombre">Hombre</label><br>
+        <input type="radio" id="mujer" name="sexo" value="mujer">
+        <label for="mujer">Mujer</label><br>
+
+        <label for="foto">Incluir mi foto:</label>
+        <input type="file" id="foto" name="foto" accept="image/*"><br>
+
+        <input type="checkbox" id="publicidad" name="publicidad" value="si" checked>
+        <label for="publicidad">Enviar publicidad</label><br>
+
+        <label for="aficiones">Elige tu afición favorita:</label>
+        <select id="aficiones" name="aficiones" onchange="mostrarAficion(this);">
+            <option value="musica">música</option>
+            <option value="lectura">lectura</option>
+            <option value="deporte">deporte</option>
+        </select><br><br>
+
+        <label for="observaciones">Observaciones:</label><br>
+        <textarea id="observaciones" name="observaciones" rows="4" cols="30" maxlength="150" oninput="limitarObservaciones(this);"></textarea><br>
+
+        <input type="submit" value="Guardar Cambios">
+        <input type="reset" value="Borrar datos introducidos">
+    </form>
+</body>
+</html>

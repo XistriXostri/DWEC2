@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 4, ejercicio 3
+
+3º) Realiza el mismo ejercicio utilizando el objeto event para que en función del tipo de evento
+aumente o disminuya el tamaño de la letra.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Objeto event</title>
+
+    <script type="text/javascript">
+        function cambiarTexto(elEvento) {
+            var evento = elEvento || window.event;
+            var elemento = evento.target || evento.srcElement;
+
+            if (evento.type == 'mouseover') {
+                elemento.style.fontSize = '16pt';
+            } else if (evento.type == 'mouseout') {
+                elemento.style.fontSize = '12pt';
+            }
+        }
+
+        window.onload = function() {
+            var texto = document.getElementById('texto');
+            texto.onmouseover = cambiarTexto;
+            texto.onmouseout = cambiarTexto;
+        };
+    </script>
+</head>
+<body>
+    <div id="texto" style="font-size: 12pt;">Al pasar por encima de este texto cambiará de tamaño</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 5, ejercicio 4
+
+4.-Pon dos checkbox (uno para negrita y otro para cursiva) y un párrafo. Al pinchar
+sobre cada uno de ellos se aplicará el estilo correspondiente sobre el párrafo.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Negrita y cursiva</title>
+
+    <script type="text/javascript">
+        function cambiarNegrita(casilla) {
+            var texto = document.getElementById('texto');
+
+            if (casilla.checked) {
+                texto.style.fontWeight = 'bold';
+            } else {
+                texto.style.fontWeight = 'normal';
+            }
+        }
+
+        function cambiarCursiva(casilla) {
+            var texto = document.getElementById('texto');
+
+            if (casilla.checked) {
+                texto.style.fontStyle = 'italic';
+            } else {
+                texto.style.fontStyle = 'normal';
+            }
+        }
+    </script>
+</head>
+<body>
+    <input type="checkbox" id="negrita" onclick="cambiarNegrita(this);">
+    <label for="negrita">Negrita</label>
+
+    <input type="checkbox" id="cursiva" onclick="cambiarCursiva(this);">
+    <label for="cursiva">Cursiva</label>
+
+    <p id="texto">Este párrafo cambiará de estilo según las casillas seleccionadas.</p>
+</body>
+</html>

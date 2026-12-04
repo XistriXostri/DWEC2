@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 5, ejercicio 3
+
+3.- Haz el ejercicio anterior pero utilizando botones radio para los colores en lugar
+del cuadro de lista.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Colores con botones radio</title>
+
+    <script type="text/javascript">
+        function cambiarColor(color) {
+            document.getElementById('texto').style.color = color;
+        }
+    </script>
+</head>
+<body>
+    <input type="radio" id="verde" name="color" value="green" checked onclick="cambiarColor(this.value);">
+    <label for="verde">Verde</label>
+
+    <input type="radio" id="azul" name="color" value="blue" onclick="cambiarColor(this.value);">
+    <label for="azul">Azul</label>
+
+    <input type="radio" id="rojo" name="color" value="red" onclick="cambiarColor(this.value);">
+    <label for="rojo">Rojo</label>
+
+    <p id="texto" style="color: green;">Este párrafo cambiará de color con la opción seleccionada</p>
+</body>
+</html>

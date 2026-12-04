@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 4, ejercicio 6
+
+6º) Crear una página con varios botones para que cada vez que se pulse en uno de ellos salga
+el mensaje “Has pulsado sobre un botón”(no sabemos el número de botones que puede haber,
+no se puede hacer de forma estática poniendo cada uno los botones que quiera y su onclick,
+sino que hay que hacerlo para cualquier página).
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Botones</title>
+
+    <script type="text/javascript">
+        function mostrarMensaje() {
+            alert('Has pulsado sobre un botón');
+        }
+
+        window.onload = function() {
+            var botones = document.getElementsByTagName('button');
+            var campos = document.getElementsByTagName('input');
+            var i;
+
+            for (i = 0; i < botones.length; i++) {
+                botones[i].onclick = mostrarMensaje;
+            }
+
+            for (i = 0; i < campos.length; i++) {
+                if (campos[i].type == 'button' || campos[i].type == 'submit' || campos[i].type == 'reset') {
+                    campos[i].onclick = mostrarMensaje;
+                }
+            }
+        };
+    </script>
+</head>
+<body>
+    <h1>Botones</h1>
+    <input type="button" value="Botón 1">
+    <input type="button" value="Botón 2">
+    <button type="button">Botón 3</button>
+</body>
+</html>

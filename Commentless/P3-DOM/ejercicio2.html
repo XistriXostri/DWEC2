@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 3, ejercicio 2
+
+2.- Crear una página HTML con una lista desordenada inicial con tres animales (ver captura de
+pantalla). Los botones funcionarán igual que en el ejercicio anterior pero con los elementos de
+la lista(el nombre del animal a añadir o reemplazar es libre). El botón “Crear Sublista dentro de
+león con funciones DOM” creará una nueva lista desordenada dentro del primer elemento (ver
+captura de pantalla). El botón “Crear Sublista dentro de león con InnerHTML” hará lo mismo
+que el anterior pero utilizando esta propiedad.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Animales</title>
+
+    <script type="text/javascript">
+        function anadirElemento() {
+            var elemento = document.createElement('li');
+            var texto = document.createTextNode('tigre');
+            elemento.appendChild(texto);
+            document.getElementById('listaelemen').appendChild(elemento);
+        }
+
+        function insertarElemento() {
+            var lista = document.getElementById('listaelemen');
+            var elemento = document.createElement('li');
+            var texto = document.createTextNode('elefante');
+            elemento.appendChild(texto);
+
+            lista.insertBefore(elemento, lista.children[1] || null);
+        }
+
+        function reemplazarElemento() {
+            var lista = document.getElementById('listaelemen');
+
+            if (lista.children.length > 1) {
+                var elemento = document.createElement('li');
+                var texto = document.createTextNode('cebra');
+                elemento.appendChild(texto);
+                lista.replaceChild(elemento, lista.children[1]);
+            }
+        }
+
+        function borrarElemento() {
+            var lista = document.getElementById('listaelemen');
+
+            if (lista.children.length > 1) {
+                lista.removeChild(lista.children[1]);
+            }
+        }
+
+        function clonarLista() {
+            var lista = document.getElementById('listaelemen');
+            var copia = lista.cloneNode(true);
+            copia.removeAttribute('id');
+            lista.parentNode.insertBefore(copia, lista.nextSibling);
+        }
+
+        function crearSublistaDOM() {
+            var lista = document.getElementById('listaelemen');
+            var leon = lista.children[0];
+            var sublista = document.createElement('ul');
+            var elemento = document.createElement('li');
+            var texto = document.createTextNode('Salvaje');
+
+            elemento.appendChild(texto);
+            sublista.appendChild(elemento);
+            leon.appendChild(sublista);
+        }
+
+        function crearSublistaInnerHTML() {
+            var lista = document.getElementById('listaelemen');
+            var leon = lista.children[0];
+
+            leon.innerHTML += '<ul><li>Salvaje</li></ul>';
+        }
+    </script>
+</head>
+<body>
+    <h1>ANIMALES</h1>
+
+    <ul id="listaelemen">
+        <li>león</li>
+        <li>pantera</li>
+        <li>jirafa</li>
+    </ul>
+
+    <input type="button" value="Añadir nuevo elemento" onclick="anadirElemento();"><br>
+    <input type="button" value="Insertar nuevo elemento" onclick="insertarElemento();"><br>
+    <input type="button" value="Reemplazar elemento" onclick="reemplazarElemento();"><br>
+    <input type="button" value="Borrar elemento" onclick="borrarElemento();"><br>
+    <input type="button" value="Clonar la lista completa" onclick="clonarLista();"><br>
+    <input type="button" value="Crear Sublista dentro de león con funciones DOM" onclick="crearSublistaDOM();"><br>
+    <input type="button" value="Crear Sublista dentro de león con InnerHTML" onclick="crearSublistaInnerHTML();">
+</body>
+</html>

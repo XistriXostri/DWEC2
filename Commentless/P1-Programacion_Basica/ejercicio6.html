@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 1, ejercicio 6
+
+6. Introducir una cadena. Decir la longitud de la cadena. Pasarla a mayúsculas y
+a minúsculas. Mostrar cada palabra de la cadena por separado primero
+normal y después al revés.
+ Ej: Introduce una cadena: La casa de Maria
+ La longitud de la cadena es 16 caracteres
+ La cadena en mayúsculas es LA CASA DE MARIA
+ La cadena en minúsculas e s la casa de maria
+ CADENA NORMAL
+ La
+ casa
+ de
+Maria
+ CADENA AL REVÉS
+ Maria
+ de
+ casa
+ La
+(Nota: en el resto de ejercicios para mostrar los resultados gastaréis alert, en
+este último hay que utilizar el document.write).
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6</title>
+
+    <script type="text/javascript">
+
+        var cadena = prompt("Introduce una cadena:");
+
+        document.write("La longitud de la cadena es " + cadena.length + " caracteres<br><br>");
+
+        document.write("La cadena en mayúsculas es: " + cadena.toUpperCase() + "<br>");
+
+        document.write("La cadena en minúsculas es: " + cadena.toLowerCase() + "<br><br>");
+
+        var palabras = cadena.split(" ");
+
+        document.write("CADENA NORMAL<br>");
+
+        for (var i = 0; i < palabras.length; i++) {
+            document.write(palabras[i] + "<br>");
+        }
+
+        document.write("<br>");
+
+        document.write("CADENA AL REVÉS<br>");
+
+        for (var i = palabras.length - 1; i >= 0; i--) {
+            document.write(palabras[i] + "<br>");
+        }
+
+    </script>
+</head>
+
+<body>
+</body>
+</html>

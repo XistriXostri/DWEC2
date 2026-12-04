@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 4, ejercicio 4
+
+4º) Por último realizamos el ejercicio con attachEvent y con addEventListener. Utiliza algún
+método o función para que sirva a la vez para Internet Explorer y para el resto de navegadores.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Listeners</title>
+
+    <script type="text/javascript">
+        function registrarEvento(elemento, tipo, funcion) {
+            if (elemento.addEventListener) {
+                elemento.addEventListener(tipo, funcion, false);
+            } else if (elemento.attachEvent) {
+                elemento.attachEvent('on' + tipo, funcion);
+            }
+        }
+
+        function cambiarTexto(elEvento) {
+            var evento = elEvento || window.event;
+            var elemento = evento.target || evento.srcElement;
+
+            if (evento.type == 'mouseover') {
+                elemento.style.fontSize = '16pt';
+            } else if (evento.type == 'mouseout') {
+                elemento.style.fontSize = '12pt';
+            }
+        }
+
+        window.onload = function() {
+            var texto = document.getElementById('texto');
+            registrarEvento(texto, 'mouseover', cambiarTexto);
+            registrarEvento(texto, 'mouseout', cambiarTexto);
+        };
+    </script>
+</head>
+<body>
+    <div id="texto" style="font-size: 12pt;">Al pasar por encima de este texto cambiará de tamaño</div>
+</body>
+</html>

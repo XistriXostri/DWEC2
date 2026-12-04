@@ -1,0 +1,32 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 1, ejercicio 5
+
+5. Introducir el precio de un articulo. Calcular el iva y el precio total(con el iva
+incluido) que debe salir redondeado a dos decimales.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 5</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        var precio = parseFloat(prompt("Introduce el precio del artículo:"));  // Pide el precio y parseFloat permite trabajar también con un valor decimal.
+
+        var iva = precio * 0.21;  // Calcula el importe del IVA multiplicando el precio por 0.21, que equivale al 21 %.
+        var precioTotal = precio + iva;  // Suma el IVA al precio original para obtener el total.
+
+        alert(  // Abre un aviso cuyo mensaje se construye en las líneas siguientes.
+            "Precio sin IVA: " + precio.toFixed(2) + " €" +  // toFixed(2) convierte el precio en texto con dos decimales para mostrarlo.
+            "\nIVA: " + iva.toFixed(2) + " €" +  // Añade una línea con el IVA y su importe en euros, también con dos decimales.
+            "\nPrecio total: " + precioTotal.toFixed(2) + " €"  // Añade la última línea del aviso con el precio total formateado.
+        );  // Cierra la llamada a alert y muestra el mensaje completo.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

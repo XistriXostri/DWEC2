@@ -1,0 +1,62 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 1, ejercicio 6
+
+6. Introducir una cadena. Decir la longitud de la cadena. Pasarla a mayúsculas y
+a minúsculas. Mostrar cada palabra de la cadena por separado primero
+normal y después al revés.
+ Ej: Introduce una cadena: La casa de Maria
+ La longitud de la cadena es 16 caracteres
+ La cadena en mayúsculas es LA CASA DE MARIA
+ La cadena en minúsculas e s la casa de maria
+ CADENA NORMAL
+ La
+ casa
+ de
+Maria
+ CADENA AL REVÉS
+ Maria
+ de
+ casa
+ La
+(Nota: en el resto de ejercicios para mostrar los resultados gastaréis alert, en
+este último hay que utilizar el document.write).
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 6</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        var cadena = prompt("Introduce una cadena:");  // Pide una frase y guarda el texto que escribe el usuario.
+
+        document.write("La longitud de la cadena es " + cadena.length + " caracteres<br><br>");  // Escribe la longitud de la cadena en la página. Incluye los espacios.
+
+        document.write("La cadena en mayúsculas es: " + cadena.toUpperCase() + "<br>");  // toUpperCase devuelve una versión en mayúsculas y br inserta un salto HTML.
+
+        document.write("La cadena en minúsculas es: " + cadena.toLowerCase() + "<br><br>");  // toLowerCase devuelve una versión en minúsculas. Se añaden dos saltos.
+
+        var palabras = cadena.split(" ");  // split separa la cadena por espacios y devuelve un array con los fragmentos.
+
+        document.write("CADENA NORMAL<br>");  // Escribe el encabezado del listado en orden normal.
+
+        for (var i = 0; i < palabras.length; i++) {  // Recorre el array hacia delante empezando por el índice 0.
+            document.write(palabras[i] + "<br>");  // Escribe la palabra de la posición actual y la deja en su propia línea.
+        }  // Termina el cuerpo del bucle.
+
+        document.write("<br>");  // Añade una línea en blanco entre los dos listados.
+
+        document.write("CADENA AL REVÉS<br>");  // Escribe el encabezado del listado en orden inverso.
+
+        for (var i = palabras.length - 1; i >= 0; i--) {  // Empieza por length - 1, el último índice, y decrementa i hasta llegar a 0.
+            document.write(palabras[i] + "<br>");  // Escribe una palabra por vuelta. El recorrido hacia atrás invierte el orden.
+        }  // Termina el cuerpo del bucle.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

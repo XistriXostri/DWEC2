@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 3, ejercicio 4
+
+4.- Crea una página HTML que contenga varias imágenes y enlaces. La página tendrá un botón
+con el texto “Número de Imágenes” y otro con el texto “Número de enlaces”. Al pinchar sobre
+el primer botón debe salir un mensaje con alert que nos diga el número total de imágenes que
+tiene la página y al pinchar sobre el segundo botón debe salir un mensaje con alert que nos
+diga el número total de enlaces.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Imágenes y enlaces</title>
+
+    <script type="text/javascript">
+        function contarImagenes() {
+            var imagenes = document.getElementsByTagName('img');
+            alert('La página tiene ' + imagenes.length + ' imágenes.');
+        }
+
+        function contarEnlaces() {
+            var enlaces = document.getElementsByTagName('a');
+            alert('La página tiene ' + enlaces.length + ' enlaces.');
+        }
+    </script>
+</head>
+<body>
+    <h1>Imágenes y enlaces</h1>
+
+    <p>
+        <img src="imagenes/montanas.svg" alt="Paisaje de montañas" width="200" height="140">
+        <img src="imagenes/bosque.svg" alt="Paisaje de un bosque" width="200" height="140">
+        <img src="imagenes/playa.svg" alt="Paisaje de una playa" width="200" height="140">
+    </p>
+
+    <ul>
+        <li><a href="ejercicio1.html">Ejercicio 1: Párrafos</a></li>
+        <li><a href="ejercicio2.html">Ejercicio 2: Animales</a></li>
+        <li><a href="ejercicio3.html">Ejercicio 3: Colores</a></li>
+    </ul>
+
+    <input type="button" value="Número de Imágenes" onclick="contarImagenes();"><br>
+    <input type="button" value="Número de enlaces" onclick="contarEnlaces();">
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 2, ejercicio 5
+
+5. Crear una página que contendrá el botón Abrir . Al pinchar sobre el botón debe aparecer
+otra ventana que contendrá, a su vez, el botón Cerrar. Al pinchar sobre él debemos
+volver a la página inicial.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 5</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        var nuevaVentana;  // Reserva una variable para guardar la referencia a la ventana que se abrirá.
+
+        function abrirNuevaVentana() {  // Define la función que ejecutará el botón Abrir.
+
+            nuevaVentana = window.open(  // window.open abre otra ventana o pestaña y devuelve su referencia.
+                "",  // La URL vacía hace que el nuevo contexto empiece en una página en blanco.
+                "pagina2",  // Da un nombre a la ventana para poder reutilizar ese contexto.
+                "width=300,height=300"  // Solicita 300 píxeles de ancho y 300 de alto para la ventana.
+            );  // Termina la llamada a window.open con sus tres argumentos.
+
+            nuevaVentana.document.write("<html>");  // Escribe la etiqueta de inicio del HTML en el documento de la nueva ventana.
+            nuevaVentana.document.write("<head>");  // Abre la cabecera de ese documento.
+            nuevaVentana.document.write("<title>Nueva ventana</title>");  // Fija el nombre que se verá en la pestaña o ventana nueva.
+            nuevaVentana.document.write("</head>");  // Cierra la cabecera del documento nuevo.
+
+            nuevaVentana.document.write("<body>");  // Abre el cuerpo donde aparecerá el botón Cerrar.
+
+
+            nuevaVentana.document.write(  // Empieza a escribir el HTML del botón en la ventana nueva.
+                "<input type='button' value='Cerrar' onclick='window.close();'>"  // Crea el botón Cerrar. Su onclick ejecuta window.close en esa ventana.
+            );  // Termina la llamada que escribe el botón.
+
+            nuevaVentana.document.write("</body>");  // Cierra el cuerpo del documento nuevo.
+            nuevaVentana.document.write("</html>");  // Cierra el documento HTML de la ventana nueva.
+        }  // Termina la función abrirNuevaVentana.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+
+    <input type="button" value="Abrir" onclick="abrirNuevaVentana();"><!-- Al pulsar Abrir, onclick ejecuta la función que abre y rellena la ventana. -->
+
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

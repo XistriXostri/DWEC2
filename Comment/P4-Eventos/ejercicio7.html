@@ -1,0 +1,54 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 4, ejercicio 7
+
+7º) Siguiendo el ejemplo del tema 8 (punto 8.1-Relojes,contadores e intervalos de tiempo), crea
+una página que muestre el reloj creado. Además debe aparecer inicialmente cuándo se cargue
+la página un mensaje (con alert) que nos diga “Página que contiene un reloj digital”, también
+controlaremos que se si se abandona la página(por ejemplo volviendo al home) debe aparecer
+un mensaje (con alert) con el mensaje “Página cancelada”
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 7 - Reloj digital</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        var salidaAvisada = false;  // Guarda si ya se mostró el aviso de salida. Inicialmente vale false.
+
+        function mostrarReloj() {  // Define la función que actualiza la hora visible.
+            var fechaHora = new Date();  // Crea un objeto Date con la fecha y hora locales de este instante.
+            var horas = fechaHora.getHours();  // Extrae las horas de la hora local, de 0 a 23.
+            var minutos = fechaHora.getMinutes();  // Extrae los minutos, de 0 a 59.
+            var segundos = fechaHora.getSeconds();  // Extrae los segundos, de 0 a 59.
+
+            if (horas < 10) { horas = '0' + horas; }  // Añade un cero a una hora de una cifra para mostrar, por ejemplo, 09.
+            if (minutos < 10) { minutos = '0' + minutos; }  // Añade un cero a los minutos de una sola cifra.
+            if (segundos < 10) { segundos = '0' + segundos; }  // Añade un cero a los segundos de una sola cifra.
+
+            document.getElementById('reloj').innerHTML = horas + ':' + minutos + ':' + segundos;  // Escribe en el div reloj los tres valores separados por dos puntos.
+        }  // Termina la función mostrarReloj.
+
+        function avisarSalida() {  // Define la función que muestra el aviso al salir.
+            if (!salidaAvisada) {  // Entra solo si el aviso todavía no se ha mostrado. ! invierte el booleano.
+                salidaAvisada = true;  // Marca el aviso como mostrado para evitar que vuelva a salir.
+                alert('Página cancelada');  // Muestra el mensaje de salida del ejercicio.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función avisarSalida.
+
+        window.onload = function() {  // Agrupa lo que se ejecutará cuando termine de cargar la página.
+            alert('Página que contiene un reloj digital');  // Muestra el aviso inicial al abrir la página.
+            mostrarReloj();  // Actualiza la hora enseguida para que aparezca antes del primer intervalo.
+            setInterval(mostrarReloj, 1000);  // Programa una nueva actualización cada 1.000 milisegundos, es decir, cada segundo.
+        };  // Cierra la función asignada al evento de carga.
+
+        window.onunload = avisarSalida;  // Asigna el manejador al salir. Los navegadores actuales suelen bloquear alert en unload.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <h1>Reloj digital</h1><!-- Muestra el encabezado visible de la página. -->
+    <div id="reloj"></div><!-- Crea un div vacío que el script rellena con la hora. -->
+    <p><a href="ejercicio1.html" onclick="avisarSalida();">Volver al primer ejercicio</a></p><!-- Enlaza al primer ejercicio y llama al aviso antes de iniciar la navegación. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

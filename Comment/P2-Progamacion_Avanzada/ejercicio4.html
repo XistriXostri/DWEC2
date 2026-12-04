@@ -1,0 +1,40 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 2, ejercicio 4
+
+4. Mostrar en pantalla un documento que nos muestre:
+- La URL del documento actual.
+- El pathname de la página (corresponde a la cadena que sigue al nombre del
+servidor).
+- El protocolo utilizado por la página web.
+Debéis insertar también un botón para que al pinchar sobre él se cargue la página de
+Google.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 4</title><!-- Define el texto que muestra la pestaña del navegador. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+
+<!-- Inicia un bloque de código JavaScript. -->
+<script type="text/javascript">
+
+    document.write("URL completa: " + location.href + "<br>");  // location.href contiene la URL completa. document.write la escribe en la página.
+    document.write("Pathname: " + location.pathname + "<br>");  // location.pathname devuelve la parte de la ruta que sigue al dominio.
+    document.write("Protocolo: " + location.protocol + "<br><br>");  // location.protocol devuelve el protocolo, por ejemplo, https: o file:.
+
+</script><!-- Termina el bloque de JavaScript. -->
+
+<!--
+  type="button" crea un botón normal.
+  value="GOOGLE" fija el texto visible del botón.
+  onclick llama a location.assign para navegar a Google en la ventana actual.
+-->
+<input type="button"
+       value="GOOGLE"
+       onclick="location.assign('https://www.google.com');">
+
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

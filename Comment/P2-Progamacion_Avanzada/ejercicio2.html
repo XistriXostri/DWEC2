@@ -1,0 +1,55 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 2, ejercicio 2
+
+2. Introducir un mes y decir a que estación pertenece:
+ Ej: Dime un mes: enero
+ Estamos en Invierno
+(Nota: No hace falta ninguna comprobación. Los meses diciembre,enero,febrero serán
+invierno, marzo,abril y mayo serán primavera, junio,julio y agosto serán verano y
+septiembre,octubre y noviembre será otoño). Utilizar la estructura switch para resolver
+este ejercicio.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 2</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        var mes = prompt("Dime un mes:", "").toLowerCase();  // Pide el mes y lo pasa a minúsculas para compararlo con los nombres del switch.
+
+        switch(mes) {  // Evalúa mes y salta al case cuyo valor coincide.
+
+            case "diciembre":  // Coincide con diciembre. Al continuar sin break, comparte el aviso de invierno.
+            case "enero":  // Coincide con enero y continúa hacia el mismo aviso común.
+            case "febrero":  // Coincide con febrero y alcanza el aviso de los tres meses de invierno.
+                alert("Estamos en Invierno");  // Muestra el aviso común a diciembre, enero y febrero.
+                break;  // Sale del switch para que solo se muestre la estación elegida.
+
+            case "marzo":  // Coincide con marzo y comparte el aviso de primavera.
+            case "abril":  // Coincide con abril y continúa hacia el mismo aviso.
+            case "mayo":  // Coincide con mayo y alcanza el aviso de primavera.
+                alert("Estamos en Primavera");  // Muestra el aviso común a marzo, abril y mayo.
+                break;  // Sale del switch después de mostrar Primavera.
+
+            case "junio":  // Coincide con junio y comparte el aviso de verano.
+            case "julio":  // Coincide con julio y continúa hacia el aviso de verano.
+            case "agosto":  // Coincide con agosto y llega al aviso de verano.
+                alert("Estamos en Verano");  // Muestra el aviso común a junio, julio y agosto.
+                break;  // Sale del switch después de mostrar Verano.
+
+            case "septiembre":  // Coincide con septiembre y comparte el aviso de otoño.
+            case "octubre":  // Coincide con octubre y continúa hacia el aviso de otoño.
+            case "noviembre":  // Coincide con noviembre y llega al aviso de otoño.
+                alert("Estamos en Otoño");  // Muestra el aviso común a septiembre, octubre y noviembre.
+                break;  // Termina el caso de otoño y sale del switch.
+        }  // Cierra el bloque switch.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

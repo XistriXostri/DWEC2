@@ -1,0 +1,32 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 5, ejercicio 2
+
+2.- Crea un cuadro de lista con los valores: verde,azul y rojo. Sobre un párrafo que
+tengas creado con el texto “Este párrafo cambiará de color con la opción
+seleccionada del cuadro de lista”, aplicar la opción seleccionada para cambiar el
+color de la letra.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 2 - Colores con una lista</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function cambiarColor(color) {  // Define una función que recibe el valor del color escogido.
+            document.getElementById('texto').style.color = color;  // Busca el párrafo por su id y cambia el color de la letra con style.color.
+        }  // Termina la función cambiarColor.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <label for="colores">Elige un color:</label><!-- Vincula la etiqueta al selector con el id colores. -->
+    <select id="colores" onchange="cambiarColor(this.value);"><!-- Al cambiar la selección, this.value pasa a la función el valor CSS elegido. -->
+        <option value="green">verde</option><!-- Muestra verde pero entrega green a JavaScript. -->
+        <option value="blue">azul</option><!-- Muestra azul pero entrega blue a JavaScript. -->
+        <option value="red">rojo</option><!-- Muestra rojo pero entrega red a JavaScript. -->
+    </select><!-- Cierra el cuadro de lista. -->
+
+    <p id="texto" style="color: green;">Este párrafo cambiará de color con la opción seleccionada del cuadro de lista</p><!-- Crea el párrafo con id texto. Su color de partida coincide con la primera opción. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

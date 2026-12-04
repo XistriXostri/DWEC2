@@ -1,0 +1,89 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 3, ejercicio 1
+
+1.- Crear una página HTML con un párrafo inicial con el texto “Este es mi primer párrafo” y
+cuatro botones.
+- Añadir párrafo: Añadirá el párrafo con el texto “Párrafo añadido” detrás del último párrafo
+creado.
+- Insertar párrafo: Insertará el párrafo con el texto “Párrafo insertado” detrás del primer
+párrafo (“Este es mi primer párrafo”).
+- Reemplazar párrafo: Cambiará el texto del segundo párrafo (el siguiente a “Este es mi
+primer párrafo”) por “Párrafo reemplazado”.
+- Borrar párrafo: Eliminará el párrafo que haya detrás de “Este es mi primer párrafo”.
+- Clonar div: Duplicará (clonará) toda la estructura div que tengamos creada en el
+momento que pinchemos el botón.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 1 - Párrafos</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function anadirParrafo() {  // Define la acción que añade un párrafo al final del contenedor.
+            var parrafo = document.createElement('p');  // Crea un elemento p en memoria. Luego se insertará en el documento.
+            var texto = document.createTextNode('Párrafo añadido');  // Crea el nodo de texto que irá dentro del nuevo párrafo.
+            parrafo.appendChild(texto);  // Mete el nodo de texto dentro del elemento p.
+            document.getElementById('divisor').appendChild(parrafo);  // Busca el contenedor por su id y añade el p después de sus hijos actuales.
+        }  // Termina la función anadirParrafo.
+
+        function insertarParrafo() {  // Define la acción que inserta un párrafo detrás del primero.
+            var divisor = document.getElementById('divisor');  // Busca el div original, que tiene el id divisor.
+            var parrafos = divisor.getElementsByTagName('p');  // Obtiene una colección de elementos p que se actualiza al cambiar el div.
+            var parrafo = document.createElement('p');  // Crea el p que se va a insertar.
+            var texto = document.createTextNode('Párrafo insertado');  // Crea el texto que mostrará el nuevo párrafo.
+            parrafo.appendChild(texto);  // Coloca ese texto dentro del p.
+
+            divisor.insertBefore(parrafo, parrafos[1] || null);  // Inserta antes del segundo p. Si falta, null hace que se añada al final.
+        }  // Termina la función insertarParrafo.
+
+        function reemplazarParrafo() {  // Define la acción que sustituye el segundo párrafo entero.
+            var divisor = document.getElementById('divisor');  // Localiza el contenedor original antes de buscar sus párrafos.
+            var parrafos = divisor.getElementsByTagName('p');  // Recoge los elementos p que hay dentro del contenedor.
+
+            if (parrafos.length > 1) {  // Comprueba que existen al menos dos párrafos antes de usar el índice 1.
+                var parrafo = document.createElement('p');  // Crea el nuevo elemento p que va a ocupar el lugar del segundo.
+                var texto = document.createTextNode('Párrafo reemplazado');  // Prepara el texto del párrafo de reemplazo.
+                parrafo.appendChild(texto);  // Añade el nodo de texto dentro del nuevo p.
+                divisor.replaceChild(parrafo, parrafos[1]);  // replaceChild recibe primero el nodo nuevo y luego el antiguo, parrafos[1].
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función reemplazarParrafo.
+
+        function borrarParrafo() {  // Define la acción que borra el segundo párrafo.
+            var divisor = document.getElementById('divisor');  // Obtiene el contenedor del que se quitará el nodo.
+            var parrafos = divisor.getElementsByTagName('p');  // Busca los elementos p que contiene ese div.
+
+            if (parrafos.length > 1) {  // Comprueba que existe un segundo párrafo antes de intentar borrarlo.
+                divisor.removeChild(parrafos[1]);  // removeChild quita del div el p con índice 1, que es el segundo.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función borrarParrafo.
+
+        function clonarDiv() {  // Define la acción que duplica el contenedor y su contenido.
+            var divisor = document.getElementById('divisor');  // Selecciona el div original.
+            var copia = divisor.cloneNode(true);  // cloneNode(true) copia el div y todos sus nodos descendientes.
+            copia.removeAttribute('id');  // Quita el id del clon para mantener un solo elemento con id divisor.
+            divisor.parentNode.insertBefore(copia, divisor.nextSibling);  // Inserta la copia justo después del original, antes de su siguiente nodo hermano.
+        }  // Termina la función clonarDiv.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <!--
+      Abre el div original. Su id permite encontrarlo desde JavaScript.
+      Es el primer párrafo, que sirve de referencia a las operaciones.
+      Cierra el div original. Los controles quedan fuera del contenedor que se clona.
+    -->
+    <div id="divisor">
+        <p>Este es mi primer párrafo</p>
+    </div>
+
+    <input type="button" value="Añadir párrafo" onclick="anadirParrafo();"><br><!-- Al pulsar, añade un párrafo al final. br separa este botón del siguiente. -->
+    <input type="button" value="Insertar párrafo" onclick="insertarParrafo();"><br><!-- Al pulsar, inserta un párrafo después del primero. -->
+    <input type="button" value="Reemplazar párrafo" onclick="reemplazarParrafo();"><br><!-- Al pulsar, reemplaza el segundo párrafo si existe. -->
+    <input type="button" value="Borrar párrafo" onclick="borrarParrafo();"><br><!-- Al pulsar, borra el segundo párrafo si existe. -->
+    <input type="button" value="Clonar div" onclick="clonarDiv();"><!-- Al pulsar, clona el div original con los párrafos que tenga en ese momento. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

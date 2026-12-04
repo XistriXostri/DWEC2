@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 2, ejercicio 4
+
+4. Mostrar en pantalla un documento que nos muestre:
+- La URL del documento actual.
+- El pathname de la página (corresponde a la cadena que sigue al nombre del
+servidor).
+- El protocolo utilizado por la página web.
+Debéis insertar también un botón para que al pinchar sobre él se cargue la página de
+Google.
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4</title>
+</head>
+
+<body>
+
+<script type="text/javascript">
+
+    document.write("URL completa: " + location.href + "<br>");
+    document.write("Pathname: " + location.pathname + "<br>");
+    document.write("Protocolo: " + location.protocol + "<br><br>");
+
+</script>
+
+<input type="button"
+       value="GOOGLE"
+       onclick="location.assign('https://www.google.com');">
+
+</body>
+</html>

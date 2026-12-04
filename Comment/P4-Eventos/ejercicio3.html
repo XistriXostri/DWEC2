@@ -1,0 +1,36 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 4, ejercicio 3
+
+3º) Realiza el mismo ejercicio utilizando el objeto event para que en función del tipo de evento
+aumente o disminuya el tamaño de la letra.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 3 - Objeto event</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function cambiarTexto(elEvento) {  // Define un solo manejador para los dos eventos. Recibe el objeto del evento.
+            var evento = elEvento || window.event;  // Usa el evento recibido o window.event como alternativa para navegadores antiguos.
+            var elemento = evento.target || evento.srcElement;  // Obtiene el elemento que originó el evento. srcElement es la alternativa antigua.
+
+            if (evento.type == 'mouseover') {  // Consulta type para saber si el ratón ha entrado en el elemento.
+                elemento.style.fontSize = '16pt';  // Aumenta a 16 pt el texto del elemento que recibió el evento.
+            } else if (evento.type == 'mouseout') {  // Comprueba si el evento fue la salida del puntero.
+                elemento.style.fontSize = '12pt';  // Restaura el tamaño inicial de 12 pt al salir.
+            }  // Termina el bloque de esta condición.
+        }  // Termina la función cambiarTexto.
+
+        window.onload = function() {  // Espera a que se cargue el documento antes de buscar el div.
+            var texto = document.getElementById('texto');  // Obtiene el elemento cuyo texto cambiará de tamaño.
+            texto.onmouseover = cambiarTexto;  // Asigna cambiarTexto a la entrada del puntero, sin invocarla en ese momento.
+            texto.onmouseout = cambiarTexto;  // Asigna el mismo manejador a la salida. Dentro decidirá según evento.type.
+        };  // Cierra la función asignada al evento de carga.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <div id="texto" style="font-size: 12pt;">Al pasar por encima de este texto cambiará de tamaño</div><!-- Crea el div de id texto con el tamaño original. Los eventos se asignan desde JS. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

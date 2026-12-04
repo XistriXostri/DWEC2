@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 4, ejercicio 5
+
+5º) Crea un formulario con un campo de texto que sólo permita la introducción de números.
+Debéis utilizar el evento onKeypress y las propiedades keyCode y charCode para controlar que
+los valores introducidos sean correctos.
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5 - Solo números</title>
+
+    <script type="text/javascript">
+        function soloNumeros(elEvento) {
+            var evento = elEvento || window.event;
+            var codigo = evento.charCode || evento.keyCode;
+
+            if (codigo == 8 || codigo == 0) {
+                return true;
+            }
+
+            return codigo >= 48 && codigo <= 57;
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <label for="numero">Introduce números:</label>
+        <input type="text" id="numero" name="numero" onkeypress="return soloNumeros(event);">
+    </form>
+</body>
+</html>

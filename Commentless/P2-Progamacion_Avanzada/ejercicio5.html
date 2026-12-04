@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 2, ejercicio 5
+
+5. Crear una página que contendrá el botón Abrir . Al pinchar sobre el botón debe aparecer
+otra ventana que contendrá, a su vez, el botón Cerrar. Al pinchar sobre él debemos
+volver a la página inicial.
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5</title>
+
+    <script type="text/javascript">
+
+        var nuevaVentana;
+
+        function abrirNuevaVentana() {
+
+            nuevaVentana = window.open(
+                "",
+                "pagina2",
+                "width=300,height=300"
+            );
+
+            nuevaVentana.document.write("<html>");
+            nuevaVentana.document.write("<head>");
+            nuevaVentana.document.write("<title>Nueva ventana</title>");
+            nuevaVentana.document.write("</head>");
+
+            nuevaVentana.document.write("<body>");
+
+
+            nuevaVentana.document.write(
+                "<input type='button' value='Cerrar' onclick='window.close();'>"
+            );
+
+            nuevaVentana.document.write("</body>");
+            nuevaVentana.document.write("</html>");
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <input type="button" value="Abrir" onclick="abrirNuevaVentana();">
+
+</body>
+</html>

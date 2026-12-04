@@ -1,0 +1,32 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 1, ejercicio 2
+
+2. Almacena en un array los números 7,8,2,9,10. Calcular la suma de los
+números mayores de 8.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 2</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        var numeros = [7, 8, 2, 9, 10];  // Crea el array con los cinco números del enunciado.
+        var suma = 0;  // Prepara el acumulador antes de recorrer los valores.
+
+        for (var i = 0; i < numeros.length; i++) {  // Recorre los índices desde 0 hasta el último. length indica cuántos valores hay.
+            if (numeros[i] > 8) {  // Lee el elemento en la posición i y comprueba si es mayor que 8.
+            suma = suma + numeros[i];  // Suma únicamente el valor que ha cumplido la condición.
+        }  // Termina el bloque de esta condición.
+    }  // Termina el cuerpo del bucle.
+
+    alert("La suma de los números mayores de 8 es: " + suma);  // Muestra el resultado una vez que ha terminado el recorrido.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

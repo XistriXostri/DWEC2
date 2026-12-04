@@ -1,0 +1,34 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 4, ejercicio 5
+
+5º) Crea un formulario con un campo de texto que sólo permita la introducción de números.
+Debéis utilizar el evento onKeypress y las propiedades keyCode y charCode para controlar que
+los valores introducidos sean correctos.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 5 - Solo números</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function soloNumeros(elEvento) {  // Define la función que decidirá si la pulsación puede introducirse.
+            var evento = elEvento || window.event;  // Obtiene la información del evento de teclado, con una alternativa antigua.
+            var codigo = evento.charCode || evento.keyCode;  // Lee el código del carácter o de la tecla si charCode no aporta un valor útil.
+
+            if (codigo == 8 || codigo == 0) {  // El código admite explícitamente el retroceso (8) y algunos eventos con código 0.
+                return true;  // Devuelve true para permitir esas pulsaciones.
+            }  // Termina el bloque de esta condición.
+
+            return codigo >= 48 && codigo <= 57;  // 48 a 57 son los códigos de los dígitos 0 a 9. Fuera del rango devuelve false.
+        }  // Termina la función soloNumeros.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <form><!-- Abre el formulario que contiene el campo de texto. -->
+        <label for="numero">Introduce números:</label><!-- Vincula la etiqueta al campo cuyo id es numero con el atributo for. -->
+        <input type="text" id="numero" name="numero" onkeypress="return soloNumeros(event);"><!-- Pasa event al manejador. El return permite o bloquea la pulsación según su resultado. -->
+    </form><!-- Cierra el formulario de este ejercicio. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

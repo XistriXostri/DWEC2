@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 1, ejercicio 5
+
+5. Introducir el precio de un articulo. Calcular el iva y el precio total(con el iva
+incluido) que debe salir redondeado a dos decimales.
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5</title>
+
+    <script type="text/javascript">
+
+        var precio = parseFloat(prompt("Introduce el precio del artículo:"));
+
+        var iva = precio * 0.21;
+        var precioTotal = precio + iva;
+
+        alert(
+            "Precio sin IVA: " + precio.toFixed(2) + " €" +
+            "\nIVA: " + iva.toFixed(2) + " €" +
+            "\nPrecio total: " + precioTotal.toFixed(2) + " €"
+        );
+
+    </script>
+</head>
+
+<body>
+</body>
+</html>

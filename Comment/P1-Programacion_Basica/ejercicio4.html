@@ -1,0 +1,28 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 1, ejercicio 4
+
+4. Introducir un número y decir si es par o impar.
+-->
+<html><!-- Abre el elemento raíz del documento HTML. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 4</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+
+        var numero = parseInt(prompt("Introduce un número:"));  // Pide un número y parseInt convierte el texto introducido en un entero.
+
+        if (numero % 2 == 0) {  // % calcula el resto al dividir entre 2. Un resto igual a cero indica que es par.
+        alert("El número " + numero + " es par.");  // Muestra el número como par cuando el resto es cero.
+        } else {  // Ejecuta esta rama si la condición anterior es falsa.
+        alert("El número " + numero + " es impar.");  // Muestra el número como impar para el resto de enteros.
+        }  // Termina el bloque de esta condición.
+
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

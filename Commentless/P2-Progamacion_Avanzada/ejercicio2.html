@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 2, ejercicio 2
+
+2. Introducir un mes y decir a que estación pertenece:
+ Ej: Dime un mes: enero
+ Estamos en Invierno
+(Nota: No hace falta ninguna comprobación. Los meses diciembre,enero,febrero serán
+invierno, marzo,abril y mayo serán primavera, junio,julio y agosto serán verano y
+septiembre,octubre y noviembre será otoño). Utilizar la estructura switch para resolver
+este ejercicio.
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+
+    <script type="text/javascript">
+
+        var mes = prompt("Dime un mes:", "").toLowerCase();
+
+        switch(mes) {
+
+            case "diciembre":
+            case "enero":
+            case "febrero":
+                alert("Estamos en Invierno");
+                break;
+
+            case "marzo":
+            case "abril":
+            case "mayo":
+                alert("Estamos en Primavera");
+                break;
+
+            case "junio":
+            case "julio":
+            case "agosto":
+                alert("Estamos en Verano");
+                break;
+
+            case "septiembre":
+            case "octubre":
+            case "noviembre":
+                alert("Estamos en Otoño");
+                break;
+        }
+
+    </script>
+</head>
+
+<body>
+</body>
+</html>

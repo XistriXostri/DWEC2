@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 4, ejercicio 7
+
+7º) Siguiendo el ejemplo del tema 8 (punto 8.1-Relojes,contadores e intervalos de tiempo), crea
+una página que muestre el reloj creado. Además debe aparecer inicialmente cuándo se cargue
+la página un mensaje (con alert) que nos diga “Página que contiene un reloj digital”, también
+controlaremos que se si se abandona la página(por ejemplo volviendo al home) debe aparecer
+un mensaje (con alert) con el mensaje “Página cancelada”
+-->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7 - Reloj digital</title>
+
+    <script type="text/javascript">
+        var salidaAvisada = false;
+
+        function mostrarReloj() {
+            var fechaHora = new Date();
+            var horas = fechaHora.getHours();
+            var minutos = fechaHora.getMinutes();
+            var segundos = fechaHora.getSeconds();
+
+            if (horas < 10) { horas = '0' + horas; }
+            if (minutos < 10) { minutos = '0' + minutos; }
+            if (segundos < 10) { segundos = '0' + segundos; }
+
+            document.getElementById('reloj').innerHTML = horas + ':' + minutos + ':' + segundos;
+        }
+
+        function avisarSalida() {
+            if (!salidaAvisada) {
+                salidaAvisada = true;
+                alert('Página cancelada');
+            }
+        }
+
+        window.onload = function() {
+            alert('Página que contiene un reloj digital');
+            mostrarReloj();
+            setInterval(mostrarReloj, 1000);
+        };
+
+        window.onunload = avisarSalida;
+    </script>
+</head>
+<body>
+    <h1>Reloj digital</h1>
+    <div id="reloj"></div>
+    <p><a href="ejercicio1.html" onclick="avisarSalida();">Volver al primer ejercicio</a></p>
+</body>
+</html>

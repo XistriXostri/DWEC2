@@ -1,0 +1,37 @@
+<!DOCTYPE html><!-- Declara que la página usa HTML5 y activa el modo estándar del navegador. -->
+<!--
+Enunciado de la práctica 3, ejercicio 3
+
+3.- Crea una página HTML con un div con el texto “ Bienvenido a esta página de prueba de
+colores” que aparecerá inicialmente en blanco. La página contendrá tres botones y al pinchar
+sobre ellos cambiará el fondo del div.
+Azul: Cambiará el fondo de la pantalla a azul.
+Verde: Cambiará el fondo de la pantalla a verde.
+Restaurar color inicial: Dejará el fondo de la pantalla a blanco.
+
+Nota: Hay que evitar el uso de la etiqueta innerHTML(excepto en el segundo ejercicio que pido
+utilizarla expresamente), hay que usar las funciones DOM para creación y acceso a los nodos.
+-->
+<html lang="es"><!-- Abre el documento. lang indica que el contenido está en español. -->
+<head><!-- Abre la cabecera con la configuración de la página. -->
+    <meta charset="UTF-8"><!-- Usa UTF-8 para mostrar correctamente caracteres como tildes y eñes. -->
+    <title>Ejercicio 3 - Colores</title><!-- Define el texto que muestra la pestaña del navegador. -->
+
+    <!-- Inicia un bloque de código JavaScript. -->
+    <script type="text/javascript">
+        function cambiarColor(color) {  // Define una función común que recibe el color elegido.
+            document.getElementById('colores').style.backgroundColor = color;  // Busca el div por su id y actualiza su color de fondo con el parámetro recibido.
+        }  // Termina la función cambiarColor.
+    </script><!-- Termina el bloque de JavaScript. -->
+</head><!-- Cierra la cabecera del documento. -->
+<body><!-- Abre el cuerpo donde se coloca el contenido visible. -->
+    <div id="colores" style="background-color: white; text-align: center;"><!-- Crea el div que se modificará, con fondo blanco y texto centrado al principio. -->
+        Bienvenido a esta página de prueba de colores<!-- Es el texto visible que permanece dentro del div al cambiar el color. -->
+    </div><!-- Cierra el div cuyo fondo manejan los botones. -->
+
+    <br><!-- br introduce un salto de línea antes del primer botón. -->
+    <input type="button" value="Azul" onclick="cambiarColor('blue');"><br><!-- Llama a cambiarColor con blue y deja el botón siguiente en otra línea. -->
+    <input type="button" value="Verde" onclick="cambiarColor('green');"><br><!-- Llama a cambiarColor con green para mostrar el fondo verde. -->
+    <input type="button" value="Restaurar color inicial" onclick="cambiarColor('white');"><!-- Pasa white para recuperar el mismo color inicial. -->
+</body><!-- Cierra el cuerpo de la página. -->
+</html><!-- Cierra el elemento raíz del documento. -->

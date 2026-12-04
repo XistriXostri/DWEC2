@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 2, ejercicio 3
+
+3. Crea una página con tres botones con el texto Azul,Verde y Rojo. Al pinchar sobre cada
+botón debe cambiar el fondo de la página al color indicado. Utilizaremos el evento
+onclick , en temas posteriores veremos otros eventos.
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3</title>
+
+    <script type="text/javascript">
+
+        function cambiarColor(color) {
+            document.body.style.backgroundColor = color;
+        }
+
+    </script>
+</head>
+
+<body>
+
+    <input type="button" value="Azul" onclick="cambiarColor('blue');">
+
+    <input type="button" value="Verde" onclick="cambiarColor('green');">
+
+    <input type="button" value="Rojo" onclick="cambiarColor('red');">
+
+</body>
+</html>

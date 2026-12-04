@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--
+Enunciado de la práctica 1, ejercicio 3
+
+3. Introducir un mes y decir a que estación pertenece:
+ Ej: Dime un mes: enero
+ Estamos en Invierno
+(Nota: No hace falta ninguna comprobación. Los meses
+diciembre,enero,febrero serán invierno, marzo,abril y mayo serán primavera,
+junio,julio y agosto serán verano y septiembre,octubre y noviembre será
+otoño).
+-->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3</title>
+
+    <script type="text/javascript">
+
+        var mes = prompt("Dime un mes:").toLowerCase();
+        var estacion;
+
+        if (mes == "diciembre" || mes == "enero" || mes == "febrero") {
+            estacion = "Invierno";
+        } else if (mes == "marzo" || mes == "abril" || mes == "mayo") {
+            estacion = "Primavera";
+        } else if (mes == "junio" || mes == "julio" || mes == "agosto") {
+            estacion = "Verano";
+        } else if (mes == "septiembre" || mes == "octubre" || mes == "noviembre") {
+            estacion = "Otoño";
+        } 
+
+        alert("Estamos en " + estacion);
+
+    </script>
+</head>
+
+<body>
+</body>
+</html>
